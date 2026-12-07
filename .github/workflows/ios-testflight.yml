@@ -46,7 +46,6 @@ jobs:
         run: |
           flutter build ios --config-only --release --no-codesign \
             --build-number "$GITHUB_RUN_NUMBER"
-          cd ios && pod install
 
       - name: Write the API key
         run: |
