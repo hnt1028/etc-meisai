@@ -10,7 +10,6 @@ import 'package:etc_meisai/userinterface/settings/settings_providers.dart';
 import 'package:etc_meisai/userinterface/settings/settings_strings.dart';
 import 'package:etc_meisai/userinterface/statements/statement_list_providers.dart';
 import 'package:etc_meisai/userinterface/statements/statement_list_strings.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
