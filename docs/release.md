@@ -73,7 +73,7 @@ iPhone には、TestFlight で入れる。GitHub Actions の `iOS TestFlight`（
 1. Apple Developer Program に登録する（有料）。Team ID は、developer.apple.com の Membership details にある
 2. developer.apple.com の Identifiers で、App ID（Bundle ID: `jp.mtrk.etcMeisai`）を作る
 3. App Store Connect の「マイApp」で、新規 App を作る（上の Bundle ID を選ぶ）
-4. App Store Connect の「ユーザとアクセス」→「統合」→ App Store Connect API で、キーを作る（アクセス: App マネージャー）。Issuer ID と Key ID を控え、`.p8` をダウンロードする（**一度しか、ダウンロードできない**）
+4. App Store Connect の「ユーザとアクセス」→「統合」→ App Store Connect API で、キーを作る（アクセス: **管理者（Admin）**。App マネージャーでは、配布用の署名をクラウドで作れず、書き出しで失敗する）。Issuer ID と Key ID を控え、`.p8` をダウンロードする（**一度しか、ダウンロードできない**）
 5. TestFlight の「内部テスト」で、グループを作り、自分を入れる
 6. iPhone に、App Store から TestFlight アプリを入れ、同じ Apple ID でサインインする
 
