@@ -49,7 +49,7 @@ jobs:
 
   ios-build:
     # Builds the iOS app without signing, to catch build errors. Not required.
-    runs-on: macos-latest
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v4
 
