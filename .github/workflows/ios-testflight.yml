@@ -47,6 +47,9 @@ jobs:
           flutter build ios --config-only --release --no-codesign \
             --build-number "$GITHUB_RUN_NUMBER"
 
+      - name: Show the Xcode version
+        run: xcodebuild -version
+
       - name: Write the API key
         run: |
           mkdir -p "$RUNNER_TEMP/keys"
