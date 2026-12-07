@@ -6,16 +6,17 @@ name: iOS TestFlight
 on:
   workflow_dispatch:
   # Temporary: a workflow that is not on master cannot be started by hand, so
-  # a push that changes this file starts it. Remove after it is on master.
+  # a push to this branch whose last commit message has "[testflight]" starts
+  # it. Remove after it is on master.
   push:
     branches: [feature/ios-support]
-    paths: [.github/workflows/ios-testflight.yml]
 
 permissions:
   contents: read
 
 jobs:
   testflight:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[testflight]')
     runs-on: xcode-27
     env:
       TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}

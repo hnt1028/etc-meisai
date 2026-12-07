@@ -12,6 +12,9 @@ class AppShell extends StatelessWidget {
 
   final StatefulNavigationShell navigationShell;
 
+  /// The height of the glass tab bar, without the safe area.
+  static const double _barHeight = 60;
+
   void _select(int index) => navigationShell.goBranch(
     index,
     initialLocation: index == navigationShell.currentIndex,
@@ -20,30 +23,46 @@ class AppShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (useIosStyle(context)) {
-      return GlassScaffold(
-        body: navigationShell,
-        extendBody: false,
-        bottomBar: GlassTabBar.bottom(
-          selectedIndex: navigationShell.currentIndex,
-          onTabSelected: _select,
-          tabs: const [
-            GlassTab(
-              icon: Icon(CupertinoIcons.list_bullet),
-              label: AppStrings.statementsTab,
-            ),
-            GlassTab(
-              icon: Icon(CupertinoIcons.map),
-              label: AppStrings.routeMapTab,
-            ),
-            GlassTab(
-              icon: Icon(CupertinoIcons.chart_bar),
-              label: AppStrings.aggregationTab,
-            ),
-            GlassTab(
-              icon: Icon(CupertinoIcons.settings),
-              label: AppStrings.settingsTab,
-            ),
-          ],
+      final media = MediaQuery.of(context);
+      // The body goes under the floating bar, and tells the screens how much
+      // of its bottom the bar covers, so lists and buttons stay clear of it.
+      final covered = media.padding.copyWith(
+        bottom: media.padding.bottom + _barHeight,
+      );
+      // Material gives the tab labels a text style (without it, Flutter
+      // draws a yellow double underline under them).
+      return Material(
+        type: MaterialType.transparency,
+        child: GlassScaffold(
+          backgroundColor: Theme.of(context).colorScheme.surface,
+          extendBody: true,
+          bottomBarHeight: _barHeight,
+          body: MediaQuery(
+            data: media.copyWith(padding: covered, viewPadding: covered),
+            child: navigationShell,
+          ),
+          bottomBar: GlassTabBar.bottom(
+            selectedIndex: navigationShell.currentIndex,
+            onTabSelected: _select,
+            tabs: const [
+              GlassTab(
+                icon: Icon(CupertinoIcons.list_bullet),
+                label: AppStrings.statementsTab,
+              ),
+              GlassTab(
+                icon: Icon(CupertinoIcons.map),
+                label: AppStrings.routeMapTab,
+              ),
+              GlassTab(
+                icon: Icon(CupertinoIcons.chart_bar),
+                label: AppStrings.aggregationTab,
+              ),
+              GlassTab(
+                icon: Icon(CupertinoIcons.settings),
+                label: AppStrings.settingsTab,
+              ),
+            ],
+          ),
         ),
       );
     }

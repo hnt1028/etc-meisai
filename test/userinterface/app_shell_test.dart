@@ -9,6 +9,7 @@ import 'package:etc_meisai/userinterface/route_map/route_map_strings.dart';
 import 'package:etc_meisai/userinterface/settings/settings_providers.dart';
 import 'package:etc_meisai/userinterface/settings/settings_strings.dart';
 import 'package:etc_meisai/userinterface/statements/statement_list_providers.dart';
+import 'package:etc_meisai/userinterface/statements/statement_list_screen.dart';
 import 'package:etc_meisai/userinterface/statements/statement_list_strings.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -105,6 +106,18 @@ void main() {
 
       expect(find.byType(GlassTabBar), findsOneWidget);
       expect(find.byType(NavigationBar), findsNothing);
+
+      // The labels have a Material above them (else Flutter underlines them).
+      expect(
+        find.ancestor(
+          of: find.text(AppStrings.statementsTab),
+          matching: find.byType(Material),
+        ),
+        findsWidgets,
+      );
+      // The screens know how much of their bottom the bar covers.
+      final context = tester.element(find.byType(StatementListScreen));
+      expect(MediaQuery.paddingOf(context).bottom, greaterThanOrEqualTo(60));
       expect(find.text(StatementListStrings.title), findsOneWidget);
 
       await tester.tap(find.text(AppStrings.settingsTab));
