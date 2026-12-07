@@ -19,7 +19,7 @@ ETC利用照会サービスの「利用明細CSV」をインポートし、利�
 
 ## 技術スタック
 
-Flutter / Riverpod / go_router / drift(SQLite) / flutter_map。Android優先。パッケージは導入時に最新版を確認し、`pubspec.yaml` を正とする。React Native等への変更は先にユーザーへ確認する。
+Flutter / Riverpod / go_router / drift(SQLite) / flutter_map。Android優先、iOSにも対応（Android は Material 3、iOS は Cupertino と Liquid Glass。`liquid_glass_widgets`）。パッケージは導入時に最新版を確認し、`pubspec.yaml` を正とする。React Native等への変更は先にユーザーへ確認する。
 
 ## 基本ルール
 

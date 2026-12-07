@@ -572,6 +572,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.1.0"
+  liquid_glass_widgets:
+    dependency: "direct main"
+    description:
+      name: liquid_glass_widgets
+      sha256: a77757b33e09dc9381f367c92eb741f7c03b46eaa053bc984b09777baff61f21
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.26.0"
   listen:
     dependency: transitive
     description:

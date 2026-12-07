@@ -46,3 +46,20 @@ jobs:
           status=$?
           bash .github/scripts/summarize-tests.sh test.json
           exit "$status"
+
+  ios-build:
+    # Builds the iOS app without signing, to catch build errors. Not required.
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.44.4"
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Build iOS
+        run: flutter build ios --release --no-codesign

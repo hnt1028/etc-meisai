@@ -7,6 +7,7 @@ import 'package:etc_meisai/userinterface/common/message_text.dart';
 import 'package:etc_meisai/userinterface/statements/statement_filter_bar.dart';
 import 'package:etc_meisai/userinterface/statements/statement_list_controller.dart';
 import 'package:etc_meisai/userinterface/statements/statement_list_strings.dart';
+import 'package:etc_meisai/userinterface/common/adaptive_segmented.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -134,40 +135,40 @@ class _Body extends ConsumerWidget {
               runSpacing: 8,
               children: [
                 if (view.kind == AggregationKind.period)
-                  SegmentedButton<AggregationUnit>(
+                  AdaptiveSegmented<AggregationUnit>(
                     segments: [
                       for (final unit in AggregationUnit.values)
-                        ButtonSegment(
+                        AdaptiveSegment(
                           value: unit,
-                          label: Text(AggregationStrings.unit(unit)),
+                          label: AggregationStrings.unit(unit),
                         ),
                     ],
-                    selected: {view.unit},
-                    onSelectionChanged: (s) => controller.setUnit(s.single),
+                    selected: view.unit,
+                    onChanged: controller.setUnit,
                   ),
-                SegmentedButton<AggregationDisplay>(
+                AdaptiveSegmented<AggregationDisplay>(
                   segments: [
                     for (final display in AggregationDisplay.values)
-                      ButtonSegment(
+                      AdaptiveSegment(
                         value: display,
-                        label: Text(AggregationStrings.display(display)),
+                        label: AggregationStrings.display(display),
                       ),
                   ],
-                  selected: {view.display},
-                  onSelectionChanged: (s) => controller.setDisplay(s.single),
+                  selected: view.display,
+                  onChanged: controller.setDisplay,
                 ),
                 if (view.display == AggregationDisplay.graph &&
                     metrics.length > 1)
-                  SegmentedButton<AggregationMetric>(
+                  AdaptiveSegmented<AggregationMetric>(
                     segments: [
                       for (final metric in metrics)
-                        ButtonSegment(
+                        AdaptiveSegment(
                           value: metric,
-                          label: Text(AggregationStrings.metric(metric)),
+                          label: AggregationStrings.metric(metric),
                         ),
                     ],
-                    selected: {view.metric},
-                    onSelectionChanged: (s) => controller.setMetric(s.single),
+                    selected: view.metric,
+                    onChanged: controller.setMetric,
                   ),
               ],
             ),

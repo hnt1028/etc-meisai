@@ -60,6 +60,50 @@ keyAlias=etc-meisai
 keyPassword=<パスワード>
 ```
 
+## iOS（TestFlight）
+
+iPhone には、TestFlight で入れる。GitHub Actions の `iOS TestFlight`（`.github/workflows/ios-testflight.yml`）を、Actions タブから手で実行すると、署名した iOS アプリをビルドして、TestFlight にアップロードする。`release/*` の push では動かない。
+
+- 署名は、App Store Connect の API キーだけで行う（証明書とプロビジョニングプロファイルは、Xcode がクラウドで作る）
+- ビルド番号は、実行ごとの番号（`GITHUB_RUN_NUMBER`）。バージョン（`x.y.z`）は `pubspec.yaml` に従う
+- アップロード後、TestFlight で処理が終わる（数分〜数十分）まで、iPhone には出ない
+
+### 準備（一度だけ）
+
+1. Apple Developer Program に登録する（有料）。Team ID は、developer.apple.com の Membership details にある
+2. developer.apple.com の Identifiers で、App ID（Bundle ID: `jp.mtrk.etcMeisai`）を作る
+3. App Store Connect の「マイApp」で、新規 App を作る（上の Bundle ID を選ぶ）
+4. App Store Connect の「ユーザとアクセス」→「統合」→ App Store Connect API で、キーを作る（アクセス: **管理者（Admin）**。App マネージャーでは、配布用の署名をクラウドで作れず、書き出しで失敗する）。Issuer ID と Key ID を控え、`.p8` をダウンロードする（**一度しか、ダウンロードできない**）
+5. TestFlight の「内部テスト」で、グループを作り、自分を入れる
+6. iPhone に、App Store から TestFlight アプリを入れ、同じ Apple ID でサインインする
+
+### Secrets に登録する
+
+`.p8` やパスワードを、チャットに貼らない。`gh secret set` は値を対話で聞くため、履歴に残らない。
+
+| 名前 | 中身 |
+|---|---|
+| `APPLE_TEAM_ID` | Team ID（10文字） |
+| `APP_STORE_CONNECT_KEY_ID` | API キーの Key ID |
+| `APP_STORE_CONNECT_ISSUER_ID` | Issuer ID |
+| `APP_STORE_CONNECT_KEY_BASE64` | `.p8` ファイルを Base64 にしたもの |
+
+```powershell
+gh secret set APPLE_TEAM_ID --repo hnt1028/etc-meisai
+gh secret set APP_STORE_CONNECT_KEY_ID --repo hnt1028/etc-meisai
+gh secret set APP_STORE_CONNECT_ISSUER_ID --repo hnt1028/etc-meisai
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("$HOME\AuthKey_XXXXXXXXXX.p8")) | gh secret set APP_STORE_CONNECT_KEY_BASE64 --repo hnt1028/etc-meisai
+```
+
+### 実行する
+
+```powershell
+gh workflow run "iOS TestFlight" --repo hnt1028/etc-meisai --ref <ブランチ名>
+```
+
+- Secrets が足りないときは、最初の手順で、足りない名前を示して失敗する
+- 暗号化の申告は、`Info.plist` の `ITSAppUsesNonExemptEncryption`（`false`）で済ませている
+
 ## 注意
 
 - 鍵を替えるときは、入れ替えができない旨を、利用者に伝える
