@@ -56,12 +56,16 @@ import 'package:etc_meisai/application/usecase/settings/get_tile_cache_size_uc.d
 import 'package:etc_meisai/userinterface/statements/statement_detail_providers.dart';
 import 'package:etc_meisai/userinterface/settings/settings_providers.dart';
 import 'package:etc_meisai/userinterface/statements/statement_list_providers.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  final ios = defaultTargetPlatform == TargetPlatform.iOS;
+  if (ios) await LiquidGlassWidgets.initialize();
   final supportPath = await findApplicationSupportPath();
   final tileCache = supportPath == null
       ? null
@@ -85,139 +89,138 @@ Future<void> main() async {
   final appData = AppDataRepo(database);
   final backup = const BackupRepo();
 
-  runApp(
-    ProviderScope(
-      overrides: [
-        tileCacheProvider.overrideWithValue(tileCache),
-        getTileCacheSizeUCProvider.overrideWithValue(
-          GetTileCacheSizeUC(tileCache: tileCacheRepo),
+  final app = ProviderScope(
+    overrides: [
+      tileCacheProvider.overrideWithValue(tileCache),
+      getTileCacheSizeUCProvider.overrideWithValue(
+        GetTileCacheSizeUC(tileCache: tileCacheRepo),
+      ),
+      clearTileCacheUCProvider.overrideWithValue(
+        ClearTileCacheUC(tileCache: tileCacheRepo),
+      ),
+      importStatementUCProvider.overrideWithValue(
+        ImportStatementUC(
+          statement: const StatementRepo(),
+          statementLines: statementLines,
         ),
-        clearTileCacheUCProvider.overrideWithValue(
-          ClearTileCacheUC(tileCache: tileCacheRepo),
+      ),
+      deleteAllStatementLinesUCProvider.overrideWithValue(
+        DeleteAllStatementLinesUC(statementLines: statementLines),
+      ),
+      listStatementLinesUCProvider.overrideWithValue(
+        ListStatementLinesUC(
+          statementLines: statementLines,
+          icMaster: icMaster,
+          icMappings: icMappings,
+          icPositions: icPositions,
+          vehicleTypes: vehicleTypes,
         ),
-        importStatementUCProvider.overrideWithValue(
-          ImportStatementUC(
-            statement: const StatementRepo(),
-            statementLines: statementLines,
-          ),
+      ),
+      listRouteMapUCProvider.overrideWithValue(
+        ListRouteMapUC(
+          statementLines: statementLines,
+          icMaster: icMaster,
+          icMappings: icMappings,
+          icPositions: icPositions,
+          vehicleTypes: vehicleTypes,
         ),
-        deleteAllStatementLinesUCProvider.overrideWithValue(
-          DeleteAllStatementLinesUC(statementLines: statementLines),
+      ),
+      listRouteMapOptionsUCProvider.overrideWithValue(
+        ListRouteMapOptionsUC(routeMapOptions: routeMapOptions),
+      ),
+      saveRouteMapOptionUCProvider.overrideWithValue(
+        SaveRouteMapOptionUC(routeMapOptions: routeMapOptions),
+      ),
+      listRouteMapLayersUCProvider.overrideWithValue(
+        ListRouteMapLayersUC(routeMapLayers: routeMapLayers),
+      ),
+      saveRouteMapLayerUCProvider.overrideWithValue(
+        SaveRouteMapLayerUC(routeMapLayers: routeMapLayers),
+      ),
+      listRouteNetworkUCProvider.overrideWithValue(
+        ListRouteNetworkUC(icMaster: icMaster),
+      ),
+      listOperatorColorsUCProvider.overrideWithValue(
+        ListOperatorColorsUC(operatorColors: operatorColors),
+      ),
+      saveOperatorColorUCProvider.overrideWithValue(
+        SaveOperatorColorUC(operatorColors: operatorColors),
+      ),
+      resetOperatorColorsUCProvider.overrideWithValue(
+        ResetOperatorColorsUC(operatorColors: operatorColors),
+      ),
+      saveIcPositionUCProvider.overrideWithValue(
+        SaveIcPositionUC(icPositions: icPositions),
+      ),
+      deleteIcPositionUCProvider.overrideWithValue(
+        DeleteIcPositionUC(icPositions: icPositions),
+      ),
+      aggregateStatementsUCProvider.overrideWithValue(
+        AggregateStatementsUC(
+          statementLines: statementLines,
+          icMaster: icMaster,
+          icMappings: icMappings,
+          icPositions: icPositions,
         ),
-        listStatementLinesUCProvider.overrideWithValue(
-          ListStatementLinesUC(
-            statementLines: statementLines,
-            icMaster: icMaster,
-            icMappings: icMappings,
-            icPositions: icPositions,
-            vehicleTypes: vehicleTypes,
-          ),
+      ),
+      estimateEntranceAtUCProvider.overrideWithValue(
+        EstimateEntranceAtUC(
+          icMaster: icMaster,
+          icMappings: icMappings,
+          icPositions: icPositions,
         ),
-        listRouteMapUCProvider.overrideWithValue(
-          ListRouteMapUC(
-            statementLines: statementLines,
-            icMaster: icMaster,
-            icMappings: icMappings,
-            icPositions: icPositions,
-            vehicleTypes: vehicleTypes,
-          ),
+      ),
+      exportDataUCProvider.overrideWithValue(
+        ExportDataUC(appData: appData, backup: backup),
+      ),
+      importDataUCProvider.overrideWithValue(
+        ImportDataUC(appData: appData, backup: backup),
+      ),
+      deleteAllDataUCProvider.overrideWithValue(
+        DeleteAllDataUC(appData: appData),
+      ),
+      saveEntranceUCProvider.overrideWithValue(
+        SaveEntranceUC(statementLines: statementLines),
+      ),
+      saveVehicleNumberUCProvider.overrideWithValue(
+        SaveVehicleNumberUC(statementLines: statementLines),
+      ),
+      saveLineNoteUCProvider.overrideWithValue(
+        SaveLineNoteUC(statementLines: statementLines),
+      ),
+      listEntranceCandidatesUCProvider.overrideWithValue(
+        ListEntranceCandidatesUC(
+          statementLines: statementLines,
+          icMaster: icMaster,
+          icMappings: icMappings,
+          icPositions: icPositions,
         ),
-        listRouteMapOptionsUCProvider.overrideWithValue(
-          ListRouteMapOptionsUC(routeMapOptions: routeMapOptions),
+      ),
+      getLineRouteUCProvider.overrideWithValue(
+        GetLineRouteUC(
+          icMaster: icMaster,
+          icMappings: icMappings,
+          icPositions: icPositions,
         ),
-        saveRouteMapOptionUCProvider.overrideWithValue(
-          SaveRouteMapOptionUC(routeMapOptions: routeMapOptions),
+      ),
+      listIcMatchesUCProvider.overrideWithValue(
+        ListIcMatchesUC(
+          statementLines: statementLines,
+          icMaster: icMaster,
+          icMappings: icMappings,
         ),
-        listRouteMapLayersUCProvider.overrideWithValue(
-          ListRouteMapLayersUC(routeMapLayers: routeMapLayers),
-        ),
-        saveRouteMapLayerUCProvider.overrideWithValue(
-          SaveRouteMapLayerUC(routeMapLayers: routeMapLayers),
-        ),
-        listRouteNetworkUCProvider.overrideWithValue(
-          ListRouteNetworkUC(icMaster: icMaster),
-        ),
-        listOperatorColorsUCProvider.overrideWithValue(
-          ListOperatorColorsUC(operatorColors: operatorColors),
-        ),
-        saveOperatorColorUCProvider.overrideWithValue(
-          SaveOperatorColorUC(operatorColors: operatorColors),
-        ),
-        resetOperatorColorsUCProvider.overrideWithValue(
-          ResetOperatorColorsUC(operatorColors: operatorColors),
-        ),
-        saveIcPositionUCProvider.overrideWithValue(
-          SaveIcPositionUC(icPositions: icPositions),
-        ),
-        deleteIcPositionUCProvider.overrideWithValue(
-          DeleteIcPositionUC(icPositions: icPositions),
-        ),
-        aggregateStatementsUCProvider.overrideWithValue(
-          AggregateStatementsUC(
-            statementLines: statementLines,
-            icMaster: icMaster,
-            icMappings: icMappings,
-            icPositions: icPositions,
-          ),
-        ),
-        estimateEntranceAtUCProvider.overrideWithValue(
-          EstimateEntranceAtUC(
-            icMaster: icMaster,
-            icMappings: icMappings,
-            icPositions: icPositions,
-          ),
-        ),
-        exportDataUCProvider.overrideWithValue(
-          ExportDataUC(appData: appData, backup: backup),
-        ),
-        importDataUCProvider.overrideWithValue(
-          ImportDataUC(appData: appData, backup: backup),
-        ),
-        deleteAllDataUCProvider.overrideWithValue(
-          DeleteAllDataUC(appData: appData),
-        ),
-        saveEntranceUCProvider.overrideWithValue(
-          SaveEntranceUC(statementLines: statementLines),
-        ),
-        saveVehicleNumberUCProvider.overrideWithValue(
-          SaveVehicleNumberUC(statementLines: statementLines),
-        ),
-        saveLineNoteUCProvider.overrideWithValue(
-          SaveLineNoteUC(statementLines: statementLines),
-        ),
-        listEntranceCandidatesUCProvider.overrideWithValue(
-          ListEntranceCandidatesUC(
-            statementLines: statementLines,
-            icMaster: icMaster,
-            icMappings: icMappings,
-            icPositions: icPositions,
-          ),
-        ),
-        getLineRouteUCProvider.overrideWithValue(
-          GetLineRouteUC(
-            icMaster: icMaster,
-            icMappings: icMappings,
-            icPositions: icPositions,
-          ),
-        ),
-        listIcMatchesUCProvider.overrideWithValue(
-          ListIcMatchesUC(
-            statementLines: statementLines,
-            icMaster: icMaster,
-            icMappings: icMappings,
-          ),
-        ),
-        searchIcPointsUCProvider.overrideWithValue(
-          SearchIcPointsUC(icMaster: icMaster),
-        ),
-        saveIcMappingUCProvider.overrideWithValue(
-          SaveIcMappingUC(icMaster: icMaster, icMappings: icMappings),
-        ),
-        deleteIcMappingUCProvider.overrideWithValue(
-          DeleteIcMappingUC(icMappings: icMappings),
-        ),
-      ],
-      child: const EtcMeisaiApp(),
-    ),
+      ),
+      searchIcPointsUCProvider.overrideWithValue(
+        SearchIcPointsUC(icMaster: icMaster),
+      ),
+      saveIcMappingUCProvider.overrideWithValue(
+        SaveIcMappingUC(icMaster: icMaster, icMappings: icMappings),
+      ),
+      deleteIcMappingUCProvider.overrideWithValue(
+        DeleteIcMappingUC(icMappings: icMappings),
+      ),
+    ],
+    child: const EtcMeisaiApp(),
   );
+  runApp(ios ? LiquidGlassWidgets.wrap(child: app) : app);
 }

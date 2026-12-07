@@ -7,6 +7,7 @@ import 'package:etc_meisai/userinterface/statements/statement_filter_bar.dart';
 import 'package:etc_meisai/userinterface/statements/statement_list_controller.dart';
 import 'package:etc_meisai/userinterface/statements/statement_list_strings.dart';
 import 'package:etc_meisai/userinterface/statements/statement_timeline.dart';
+import 'package:etc_meisai/userinterface/common/adaptive_segmented.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -123,21 +124,20 @@ class _ModeSwitch extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
       child: SizedBox(
         width: double.infinity,
-        child: SegmentedButton<StatementListMode>(
+        child: AdaptiveSegmented<StatementListMode>(
           segments: const [
-            ButtonSegment(
+            AdaptiveSegment(
               value: StatementListMode.list,
-              label: Text(StatementListStrings.modeList),
+              label: StatementListStrings.modeList,
             ),
-            ButtonSegment(
+            AdaptiveSegment(
               value: StatementListMode.timeline,
-              label: Text(StatementListStrings.modeTimeline),
+              label: StatementListStrings.modeTimeline,
             ),
           ],
-          selected: {mode},
-          onSelectionChanged: (selection) => ref
-              .read(statementListModeProvider.notifier)
-              .select(selection.first),
+          selected: mode,
+          onChanged: (value) =>
+              ref.read(statementListModeProvider.notifier).select(value),
         ),
       ),
     );
