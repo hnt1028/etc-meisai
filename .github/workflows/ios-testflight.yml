@@ -5,6 +5,11 @@ name: iOS TestFlight
 # the certificate and the profile in the cloud. See docs/release.md.
 on:
   workflow_dispatch:
+  # Temporary: a workflow that is not on master cannot be started by hand, so
+  # a push that changes this file starts it. Remove after it is on master.
+  push:
+    branches: [feature/ios-support]
+    paths: [.github/workflows/ios-testflight.yml]
 
 permissions:
   contents: read
